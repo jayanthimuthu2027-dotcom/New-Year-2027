@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 🎉</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; overflow-x: hidden;
+    font-family: "Segoe UI", Arial, sans-serif; color: white;
+    background: radial-gradient(circle at 50% 20%, #25205f 0%, #100b2c 45%, #050612 100%);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 24px;
+  }
+  .stars, .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .star {
+    position: absolute; width: 3px; height: 3px; border-radius: 50%;
+    background: white; animation: twinkle 2s infinite ease-in-out;
+  }
+  @keyframes twinkle { 0%,100% { opacity: .2; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.4); } }
+  .card {
+    position: relative; z-index: 2; width: min(680px, 100%);
+    padding: 36px 24px; border: 1px solid #ffffff33; border-radius: 28px;
+    background: #ffffff0d; backdrop-filter: blur(12px);
+    box-shadow: 0 0 50px #9c59ff25;
+  }
+  .small { letter-spacing: 5px; text-transform: uppercase; color: #c7c2ff; font-size: 13px; }
+  h1 { margin: 16px 0 4px; font-size: clamp(42px, 9vw, 76px); line-height: 1.05; }
+  .year {
+    font-size: clamp(60px, 13vw, 110px); font-weight: 900; letter-spacing: 4px;
+    background: linear-gradient(90deg, #fff4b0, #ffb6ef, #8eeaff, #fff4b0);
+    background-size: 250%; color: transparent; background-clip: text;
+    animation: shine 4s linear infinite;
+    text-shadow: 0 0 35px #ffb8ff20;
+  }
+  @keyframes shine { to { background-position: 250%; } }
+  p { color: #e1ddff; font-size: 18px; line-height: 1.7; }
+  button {
+    margin-top: 18px; padding: 15px 25px; border: 0; border-radius: 999px;
+    background: linear-gradient(90deg, #ff70c8, #9278ff); color: white;
+    font-size: 16px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 8px 30px #c45dff55; transition: transform .2s;
+  }
+  button:hover { transform: translateY(-3px) scale(1.03); }
+  #wish { display: none; margin-top: 25px; animation: appear .8s ease both; }
+  #wish h2 { color: #ffe8a8; font-size: clamp(26px, 5vw, 38px); }
+  @keyframes appear { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .footer { font-size: 12px; color: #a9a3d5; margin-top: 25px; }
+  .piece {
+    position: fixed; top: -15px; width: 9px; height: 14px; opacity: .9;
+    animation: fall linear forwards; pointer-events: none; z-index: 5;
+  }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .1; } }
+  .emoji { font-size: 30px; margin: 12px; }
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="confetti" id="confetti"></div>
+
+<main class="card">
+  <div class="small">A fresh beginning • A beautiful new chapter</div>
+  <div class="emoji">✨ 🎇 ✨</div>
+  <h1>Happy New Year</h1>
+  <div class="year">2027</div>
+  <p>Let’s welcome a year filled with love, hope,<br>happiness and beautiful memories!</p>
+  <button id="surpriseBtn" onclick="showWish()">🎁 Click For Your Surprise</button>
+
+  <section id="wish">
+    <h2>🎉 Wishing You A Wonderful 2027! 🎉</h2>
+    <p>May every day bring you a reason to smile,<br>
+    every dream come a little closer,<br>
+    and every moment become a beautiful memory.<br><br>
+    Stay happy, stay blessed, and keep shining! ❤️</p>
+    <button onclick="shareWish()">📲 Share This Wish</button>
+  </section>
+  <div class="footer">Made with ❤️ to spread happiness • New Year 2027</div>
+</main>
+
+<script>
+  // Twinkling stars in the background
+  const stars = document.getElementById("stars");
+  for (let i = 0; i < 100; i++) {
+    const star = document.createElement("span");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 2 + "s";
+    star.style.opacity = Math.random();
+    stars.appendChild(star);
+  }
+
+  // Colorful falling confetti
+  function makeConfetti(count = 120) {
+    const colors = ["#ff70c8", "#ffe66d", "#75eaff", "#9d8bff", "#7dffb3", "#ffffff"];
+    for (let i = 0; i < count; i++) {
+      const piece = document.createElement("span");
+      piece.className = "piece";
+      piece.style.left = Math.random() * 100 + "vw";
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.animationDuration = (3 + Math.random() * 5) + "s";
+      piece.style.animationDelay = Math.random() * 2 + "s";
+      piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+      document.getElementById("confetti").appendChild(piece);
+      setTimeout(() => piece.remove(), 10000);
+    }
+  }
+  makeConfetti(70);
+
+  function showWish() {
+    document.getElementById("wish").style.display = "block";
+    document.getElementById("surpriseBtn").textContent = "💖 Your New Year Surprise Is Here!";
+    makeConfetti(180);
+  }
+
+  function shareWish() {
+    const message = "🎉 Happy New Year 2027! 🎉\\nWishing you love, happiness, hope and beautiful memories this year! ❤️";
+    if (navigator.share) {
+      navigator.share({ title: "Happy New Year 2027", text: message, url: window.location.href });
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(message + "\\n" + window.location.href), "_blank");
+    }
+  }
+</script>
+</body>
+</html>
